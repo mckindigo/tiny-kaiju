@@ -1,0 +1,7 @@
+.DS_Store
+qa/.tmp
+qa/test-results
+node_modules
+
+__pycache__/
+*.pyc

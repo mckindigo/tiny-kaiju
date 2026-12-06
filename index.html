@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tiny Kaiju" />
+  <meta name="theme-color" content="#1a1430" />
+  <meta name="description" content="Raise a baby monster from egg to city-stomper." />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>Tiny Kaiju</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <button id="cash-wrap" class="hud-pill" type="button" aria-live="polite">
+        <span class="coin" aria-hidden="true"></span>
+        <span id="cash">$0</span>
+      </button>
+      <div id="city-chip" class="hud-pill">Village</div>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound">🔊</button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
+    </header>
+
+    <div id="meters">
+      <div class="meter" id="growth-meter">
+        <span class="meter-label" id="growth-label">Egg</span>
+        <div class="meter-bar"><div id="growth-fill"></div></div>
+      </div>
+      <div class="meter" id="belly-meter">
+        <span class="meter-label">Belly</span>
+        <div class="meter-bar"><div id="belly-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="stage-wrap">
+      <canvas id="stage"></canvas>
+      <div id="title-card">
+        <h1>Tiny Kaiju</h1>
+        <p id="title-sub">Tap the egg to hatch</p>
+      </div>
+      <div id="hint" class="hidden"></div>
+      <div id="combo" class="hidden">x2</div>
+      <button id="btn-breath" class="hidden" type="button">Fire Breath</button>
+      <div id="income-chip" class="hidden"><span id="income-rate">$0/s</span></div>
+    </div>
+
+    <nav id="tabs" aria-label="Shop">
+      <button class="tab on" data-tab="snack" type="button">Snack</button>
+      <button class="tab" data-tab="train" type="button">Train</button>
+      <button class="tab" data-tab="crew" type="button">Crew</button>
+      <button class="tab" data-tab="map" type="button">Map</button>
+    </nav>
+    <section id="shop" data-tab="snack"></section>
+  </div>
+
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
